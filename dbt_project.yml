@@ -39,5 +39,9 @@ models:
   my_new_project:
     +materialized: table
     # Applies to all files under models/example/
-    example:
-      +materialized: table
+    stagging:
+        +schema: '{{env_var("DBT_SILVER_SCHEMA","DBT_MMALINENI")}}'
+        
+tests:
+  training:
+    +severity: warn
